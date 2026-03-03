@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADCA Marksheet Certificate</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+
+body{
+background:linear-gradient(135deg,#141e30,#243b55);
+color:white;
+text-align:center;
+}
+
+header{
+padding:15px;
+background:rgba(0,0,0,0.5);
+font-size:20px;
+}
+
+.dev{
+animation:colorChange 3s infinite;
+font-weight:bold;
+}
+
+@keyframes colorChange{
+0%{color:#ff4b2b;}
+50%{color:#1df2ff;}
+100%{color:#ff4b2b;}
+}
+
+.container{
+margin:20px;
+padding:20px;
+background:rgba(255,255,255,0.1);
+border-radius:15px;
+}
+
+input{
+padding:8px;
+margin:5px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:8px 15px;
+margin:5px;
+border:none;
+border-radius:8px;
+background:black;
+color:white;
+cursor:pointer;
+}
+
+#certificate{
+display:none;
+margin:20px auto;
+width:900px;
+height:550px;
+padding:40px;
+background:white;
+color:black;
+position:relative;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+border:12px solid gold;
+}
+
+.course{
+font-size:22px;
+font-weight:bold;
+color:darkblue;
+margin:10px 0;
+}
+
+.marks{
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+color:#222;
+}
+
+#qrcode{
+position:absolute;
+bottom:40px;
+left:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🏆 ADCA Marksheet Certificate Generator  
+<br>
+Developer By <span class="dev">Nagmani-Yadav</span>
+</header>
+
+<div class="container">
+<input type="text" id="name" placeholder="Enter Student Name"><br>
+<button onclick="generate()">Generate Certificate</button>
+<button onclick="downloadPDF()">Download PDF</button>
+</div>
+
+<div id="certificate">
+
+<h2>ADCA Certificate & Marksheet</h2>
+
+<p>This is to certify that</p>
+<h1 id="certName"></h1>
+
+<p>has successfully completed</p>
+
+<div class="course">
+ADCA - Advanced Diploma in Computer Applications
+</div>
+
+<div class="marks">
+Total Marks: 300<br>
+Obtained Marks: 250<br>
+Grade: A
+</div>
+
+<p id="certDate"></p>
+<p id="certNo"></p>
+
+<div id="qrcode"></div>
+
+<p style="position:absolute;bottom:20px;width:100%;text-align:center;">
+Authorized By: Nagmani-Yadav
+</p>
+
+</div>
+
+<script>
+
+let certNo="";
+
+function generate(){
+let name=document.getElementById("name").value.trim();
+if(name===""){
+alert("Enter Name");
+return;
+}
+
+certNo="ADCA-"+Math.floor(Math.random()*1000000);
+
+document.getElementById("certName").innerText=name;
+document.getElementById("certDate").innerText="Date: "+new Date().toLocaleDateString();
+document.getElementById("certNo").innerText="Certificate No: "+certNo;
+
+document.getElementById("certificate").style.display="block";
+
+document.getElementById("qrcode").innerHTML="";
+new QRCode(document.getElementById("qrcode"),{
+text:"ADCA Certificate No: "+certNo+" | Marks: 250/300",
+width:90,
+height:90
+});
+}
+
+async function downloadPDF(){
+if(certNo===""){
+alert("Generate first!");
+return;
+}
+
+const { jsPDF } = window.jspdf;
+const doc=new jsPDF('landscape');
+
+doc.setFontSize(26);
+doc.text("ADCA Certificate & Marksheet",148,40,null,null,"center");
+
+doc.setFontSize(22);
+doc.text(document.getElementById("certName").innerText,148,70,null,null,"center");
+
+doc.setFontSize(16);
+doc.text("Advanced Diploma in Computer Applications",148,90,null,null,"center");
+
+doc.text("Total Marks: 300",148,110,null,null,"center");
+doc.text("Obtained Marks: 250",148,120,null,null,"center");
+doc.text("Grade: A",148,130,null,null,"center");
+
+doc.text(document.getElementById("certDate").innerText,148,150,null,null,"center");
+doc.text(document.getElementById("certNo").innerText,148,160,null,null,"center");
+
+doc.text("Authorized By: Nagmani-Yadav",148,180,null,null,"center");
+
+doc.save("ADCA-Marksheet.pdf");
+}
+
+</script>
+
+</body>
+</html>
